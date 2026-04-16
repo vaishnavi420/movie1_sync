@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Cinema Sync | Real-Time Venue Experience</title>
+    <meta name="description" content="Enhance your cinema experience with real-time updates on movie timings, food court wait times, and facility availability.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i data-lucide="clapperboard"></i>
+            CINEMA SYNC
+        </div>
+        <div class="header-controls">
+            <div id="current-time" class="text-muted">Loading...</div>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                <i data-lucide="sun" id="theme-icon"></i>
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="notification-banner">
+            <div class="notification-icon">🔔</div>
+            <div id="smart-alert">Welcome! Enjoy your cinematic journey. We'll keep you updated on the best times to visit the food court.</div>
+        </div>
+
+        <section class="dashboard-grid">
+            <!-- Movie Progress Card -->
+            <div class="card">
+                <div class="card-title">
+                    <i data-lucide="play-circle" style="color: var(--primary)"></i>
+                    Active Screenings
+                </div>
+                <div id="movie-list">
+                    <!-- Dynamic Movies -->
+                    <div class="movie-status">
+                        <div class="movie-header">
+                            <span>Interstellar - Screen 1</span>
+                            <span class="text-muted">Ending @ 12:45</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 65%;"></div>
+                        </div>
+                    </div>
+                    <div class="movie-status">
+                        <div class="movie-header">
+                            <span>The Dark Knight - Screen 4</span>
+                            <span class="text-muted">Starting @ 11:30</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wait Times Card -->
+            <div class="card">
+                <div class="card-title">
+                    <i data-lucide="timer" style="color: var(--secondary)"></i>
+                    Venue Intelligence
+                </div>
+                <div class="metric-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Food Court</span>
+                        <span id="food-wait" class="metric-value">12m</span>
+                        <span id="food-status" class="status-badge status-med">Moderate</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Washroom (M)</span>
+                        <span id="wash-m-wait" class="metric-value">2m</span>
+                        <span id="wash-m-status" class="status-badge status-low">Low</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Washroom (F)</span>
+                        <span id="wash-f-wait" class="metric-value">8m</span>
+                        <span id="wash-f-status" class="status-badge status-med">Moderate</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Ticket Counter</span>
+                        <span id="ticket-wait" class="metric-value">0m</span>
+                        <span id="ticket-status" class="status-badge status-low">Empty</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venue Analytics Card -->
+            <div class="card">
+                <div class="card-title">
+                    <i data-lucide="info" style="color: var(--success)"></i>
+                    Venue Logistics
+                </div>
+                <div class="metric-grid">
+                    <div class="metric-item">
+                        <span class="metric-label">Opening Time</span>
+                        <span class="metric-value" style="font-size: 1.1rem;">09:00 AM</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-label">Closing Time</span>
+                        <span class="metric-value" style="font-size: 1.1rem;">11:30 PM</span>
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; border-top: 1px solid var(--surface-border); padding-top: 1rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span class="text-muted" style="font-size: 0.8rem;">Current Crowd Load</span>
+                        <span class="status-badge status-low">32% Capacity</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smart Suggestion Card -->
+            <div class="card">
+                <div class="card-title">
+                    <div class="live-indicator"></div>
+                    Crowd Strategy
+                </div>
+                <div style="margin-top: 1rem;">
+                    <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">
+                        Our AI predicts a peak in the food court in 15 minutes as Screen 1 finishes its interval.
+                    </p>
+                    <div class="metric-item" style="background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.2);">
+                        <span class="metric-label" style="color: var(--primary);">Best Window</span>
+                        <span class="metric-value" style="font-size: 1.2rem;">Next 10 Minutes</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
